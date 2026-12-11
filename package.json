@@ -1,0 +1,14 @@
+{
+  "description": "Solana stablecoin DEX liquidity vs turnover dashboard (Superteam Long Tail: Analytics, Data & Media). Fixture-first; CoinGecko Analyst key via server env.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "solana-stablecoin-liquidity-dashboard",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.1.1"
+}

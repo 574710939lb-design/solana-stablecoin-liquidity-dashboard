@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Stablecoin Liquidity Dashboard — turnover vs depth</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Solana Stablecoin Liquidity Dashboard</h1>
+  <p class="sub">Which stablecoin pools trade hot relative to their depth — and which sit deep but idle?</p>
+  <div id="test-banner" class="banner" hidden>⚠ TEST DATA / 测试数据 — synthetic fixtures for development &amp; demo. Not live market data; do not draw market conclusions.</div>
+  <div id="meta" class="meta">Loading…</div>
+</header>
+
+<section class="cards" id="cards"></section>
+
+<section class="panel" id="insight-panel">
+  <h2>Where activity and liquidity diverge</h2>
+  <div id="insights">Loading…</div>
+</section>
+
+<section class="panel">
+  <h2>Pools</h2>
+  <div class="controls">
+    <label>DEX <select id="f-dex"><option value="all">All</option></select></label>
+    <label>Stablecoin <select id="f-coin"><option value="all">All</option><option>USDC</option><option>USDT</option><option>PYUSD</option><option>EURC</option></select></label>
+    <label>Divergence <select id="f-div"><option value="all">All</option><option value="hot-shallow">Hot but shallow</option><option value="deep-idle">Deep but idle</option><option value="balanced">Balanced</option></select></label>
+    <label>Min reserve (USD) <input id="f-min" type="number" min="0" step="1000000" value="0"></label>
+  </div>
+  <div id="table-wrap"></div>
+  <p class="note">Click a column header to sort. Turnover ratio = 24h volume ÷ current reserve. Divergence score = percentile(turnover) − percentile(reserve) within this sample.</p>
+</section>
+
+<section class="panel">
+  <h2>Mint supply check (read-only Solana RPC)</h2>
+  <div id="mints">Loading…</div>
+</section>
+
+<section class="panel">
+  <h2>Method, sample &amp; sources</h2>
+  <div id="method"></div>
+</section>
+
+<footer>
+  <p>Pool market data powered by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a> (onchain / GeckoTerminal). Mint supply via read-only Solana JSON-RPC <code>getTokenSupply</code>. Historical reserve series: <strong>unavailable in v1</strong> — never substituted with OHLCV volume.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
